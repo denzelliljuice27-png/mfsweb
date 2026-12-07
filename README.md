@@ -22,7 +22,7 @@ A fast, responsive movie and series discovery site built with vanilla HTML, CSS 
 <div align="center">
  
 ### Home page
-![MFSWEB home page](MFS1.PNG)
+![MFSWEB home page](https://github.com/denzelliljuice27-png/mfsweb/blob/main/docs/MFS1.PNG)
  
 ![MFSWEB movie details](MFS2.PNG)
  
