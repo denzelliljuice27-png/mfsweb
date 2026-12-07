@@ -24,7 +24,7 @@ A fast, responsive movie and series discovery site built with vanilla HTML, CSS 
 ### Home page
 ![MFSWEB home page](https://github.com/denzelliljuice27-png/mfsweb/blob/main/docs/MFS1.PNG)
  
-![MFSWEB movie details](MFS2.PNG)
+![MFSWEB movie details](https://github.com/denzelliljuice27-png/mfsweb/blob/main/docs/MFS2.PNG)
  
 </div>
  
