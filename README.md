@@ -22,10 +22,9 @@ A fast, responsive movie and series discovery site built with vanilla HTML, CSS 
 <div align="center">
  
 ### Home page
-![MFSWEB home page](screenshots/home.png)
+![MFSWEB home page](MFS1.PNG)
  
-### Details modal
-![MFSWEB movie details](screenshots/details.png)
+![MFSWEB movie details](MFS2.PNG)
  
 </div>
  
@@ -101,6 +100,7 @@ Set `WATCH_REGION` at the top of `script.js` to your country code (for example `
  
 ```
 MFSWEB/
+├── docs                # contains sceenshots
 ├── index.html          # Page structure
 ├── style.css           # Styling and responsive layout
 ├── script.js           # App logic and TMDB requests
