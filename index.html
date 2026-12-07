@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MFSWEB — Movies &amp; Series</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<div class="NavigationBar" id="navbar">
+  <nav class="nav">
+    <div class="h1container"><h1 class="h1" id="homeLink">MFS<span class="accent">WEB</span></h1></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fas fa-bars"></i> Menu</button>
+    <ul class="navlist" id="navList">
+      <li id="navHome" class="active"><i class="fas fa-home"></i>Home</li>
+      <li id="navHistory"><i class="fas fa-bookmark"></i>My List</li>
+      <li id="navAbout"><i class="fas fa-info-circle"></i>About</li>
+    </ul>
+  </nav>
+</div>
+<div class="perf-strip"></div>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="homeSection">
+  <div class="hero-backdrop"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Now Streaming</div>
+    <h2>Every story<br><span>deserves a seat.</span></h2>
+    <p>Dive into the latest blockbusters, cult classics, and binge-worthy series. Search, filter, and press play.</p>
+  </div>
+</header>
+
+<div class="genresearchinputcontainer">
+  <div class="searchinputcontainer">
+    <i class="fas fa-magnifying-glass"></i>
+    <input class="searchinput" id="searchInput" type="text" placeholder="Search for movies, series, genres…" aria-label="Search titles">
+  </div>
+  <div class="genredropdown" tabindex="0">
+    <button class="genrebutton">Genre <i class="fas fa-caret-down"></i></button>
+    <div class="dropdowncontent">
+      <a href="#" data-genre="Action">Action</a>
+      <a href="#" data-genre="Comedy">Comedy</a>
+      <a href="#" data-genre="Horror">Horror</a>
+      <a href="#" data-genre="Romance">Romance</a>
+      <a href="#" data-genre="Drama">Drama</a>
+      <a href="#" data-genre="Sci-Fi">Sci-Fi</a>
+      <a href="#" data-genre="Thriller">Thriller</a>
+      <a href="#" data-genre="Fantasy">Fantasy</a>
+    </div>
+  </div>
+  <div class="watchnowdropdown" tabindex="0">
+    <button class="watchnowbutton">Browse <i class="fas fa-caret-down"></i></button>
+    <div class="watchnowcontent">
+      <a href="#movies">Now Showing</a>
+      <a href="#series">Series</a>
+      <a href="#movies">Popular</a>
+      <a href="#movies">Top Rated</a>
+    </div>
+  </div>
+</div>
+
+<div class="chipbar" id="chipBar">
+  <button class="chip active" data-genre="All">All</button>
+  <button class="chip" data-genre="Action">Action</button>
+  <button class="chip" data-genre="Comedy">Comedy</button>
+  <button class="chip" data-genre="Horror">Horror</button>
+  <button class="chip" data-genre="Romance">Romance</button>
+  <button class="chip" data-genre="Drama">Drama</button>
+  <button class="chip" data-genre="Sci-Fi">Sci-Fi</button>
+  <button class="chip" data-genre="Thriller">Thriller</button>
+  <button class="chip" data-genre="Fantasy">Fantasy</button>
+</div>
+
+<div id="loadingIndicator" style="text-align:center;padding:40px;color:var(--dim);">
+  <i class="fas fa-spinner fa-spin" style="font-size:40px;"></i>
+  <p style="margin-top:16px;font-weight:500;">Loading the latest movies...</p>
+</div>
+
+<div class="error-banner" id="errorBanner" role="alert" hidden>
+  <span class="error-text"></span>
+  <button id="errorRetry" type="button">Try again</button>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="MFSmainpart">
+  <div id="continueWatchingSection" style="display:none; margin-bottom: 40px;">
+    <div class="MovieandSeriesheader"><h2>🕘 Recently Viewed</h2><span class="count" id="continueCount"></span></div>
+    <div class="gridcontainer"><div class="moviegrid" id="continueGrid"></div></div>
+  </div>
+  <div class="MovieandSeriesheader" id="movies"><h2>🎬 Movies</h2><span class="count" id="movieCount"></span></div>
+  <div class="gridcontainer"><div class="moviegrid" id="movieGrid"></div></div>
+  <p class="empty-state" id="movieEmpty">No movies match your search. Try a different title or genre.</p>
+  <div class="MovieandSeriesheader" id="series"><h2>📺 Series</h2><span class="count" id="seriesCount"></span></div>
+  <div class="gridcontainer"><div class="moviegrid" id="seriesGrid"></div></div>
+  <p class="empty-state" id="seriesEmpty">No series match your search. Try a different title or genre.</p>
+</div>
+
+<!-- ===== HISTORY PAGE ===== -->
+<div id="historyPage" style="display:none;padding:60px 24px;max-width:1400px;margin:0 auto;">
+  <h2 style="font-family:var(--font-display);font-weight:800;font-size:36px;margin-bottom:30px;color:var(--cream);"><i class="fas fa-bookmark" style="color:var(--gold);"></i> My List</h2>
+  <div id="historyContent" style="background:var(--panel);border-radius:16px;padding:30px;border:1px solid var(--stub-line);">
+    <p style="color:var(--dim);font-size:16px;text-align:center;padding:40px 0;" id="historyEmpty">Your list is empty. Open any title and tap “My List” to save it here.</p>
+    <div class="moviegrid" id="historyGrid"></div>
+    <button id="clearHistoryBtn" style="margin-top:20px;padding:12px 24px;border-radius:12px;border:1px solid var(--reel-red);background:transparent;color:var(--reel-red);font-weight:600;cursor:pointer;display:none;"><i class="fas fa-trash"></i> Clear List</button>
+  </div>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-poster" id="modalPoster">
+      <button class="modal-close" id="modalClose" aria-label="Close details"><i class="fas fa-xmark"></i></button>
+      <i class="fas fa-clapperboard"></i>
+    </div>
+    <div class="modal-body">
+      <h3 id="modalTitle"></h3>
+      <div class="meta-row" id="modalMeta"></div>
+      <p class="synopsis" id="modalSynopsis"></p>
+      <div class="providers" id="modalProviders" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button class="btn-list" id="listBtn"></button>
+        <button class="btn-primary" id="watchNowBtn"><i class="fas fa-play"></i>&nbsp; Watch Trailer</button>
+        <button class="btn-secondary" id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TRAILER PLAYER ===== -->
+<div class="modal-backdrop" id="videoPlayerModal">
+  <div class="modal trailer-modal" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+    <button class="modal-close trailer-close" id="videoCloseBtn" aria-label="Close trailer"><i class="fas fa-xmark"></i></button>
+    <div class="trailer-frame" id="videoContainer">
+      <iframe id="videoPlayer" title="Trailer" src="" allowfullscreen
+              allow="autoplay; encrypted-media; picture-in-picture"
+              sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <p class="trailer-empty" id="trailerEmpty" hidden>No trailer is available for this title yet.</p>
+    </div>
+    <div class="trailer-info">
+      <h3 id="videoTitle"></h3>
+      <p id="videoMeta"></p>
+      <a id="videoSource" class="providers-link" target="_blank" rel="noopener" hidden></a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div id="aboutPage" style="display:none;padding:60px 24px;max-width:800px;margin:0 auto;">
+  <h2 style="font-family:var(--font-display);font-weight:800;font-size:36px;margin-bottom:30px;color:var(--cream);">ℹ️ About MFSWEB</h2>
+  <div style="background:var(--panel);border-radius:16px;padding:30px;border:1px solid var(--stub-line);">
+    <h3 style="color:var(--gold);font-size:22px;margin-bottom:16px;">Your Ticket to Every Screen</h3>
+    <p style="color:var(--dim);font-size:16px;line-height:1.8;margin-bottom:20px;">MFSWEB is a movie and series discovery site that brings the world of cinema to your fingertips. Discover new releases, cult classics, and binge-worthy series all in one place.</p>
+    <h4 style="color:var(--cream);font-size:18px;margin:20px 0 12px;">Features</h4>
+    <ul style="color:var(--dim);font-size:15px;line-height:2.2;list-style:none;padding:0;">
+      <li><strong style="color:var(--cream);">Real-time movie data</strong> from The Movie Database</li>
+      <li><strong style="color:var(--cream);">Powerful search</strong> across movies and series</li>
+      <li><strong style="color:var(--cream);">Genre filtering</strong> to find exactly what you love</li>
+      <li><strong style="color:var(--cream);">Responsive design</strong> that works on all devices</li>
+      <li><strong style="color:var(--cream);">My List</strong> and recently viewed, saved in your browser</li>
+      <li><strong style="color:var(--cream);">Official trailers</strong> and where-to-watch info for your region</li>
+    </ul>
+    <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--stub-line);"><p style="color:var(--dim);font-size:13px;">© 2026 MFSWEB. All rights reserved. Made with L❤️VE for movie lovers.</p></div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div class="perf-strip"></div>
+<footer class="site-footer" id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><h4>MFS<span style="color: var(--gold);">WEB</span></h4><p>Your ticket to every screen — new releases, cult classics, and original series, all in one seat.</p><div class="footer-social"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a></div></div>
+    <div class="footer-col"><h5>Browse</h5><a href="#movies">Movies</a><a href="#series">Series</a></div>
+    <div class="footer-col"><h5>Company</h5><a href="#" id="footerAbout">About MFS</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 MFSWEB. All rights reserved.<br><span class="tmdb-credit">This product uses the TMDB API but is not endorsed or certified by <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Streaming availability data provided by JustWatch via TMDB.</span></div>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
